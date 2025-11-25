@@ -1,0 +1,41 @@
+{
+  "name": "mrtcmn/elysia-local-https",
+  "version": "1.0.0",
+  "license": "MIT",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/cjs/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "dev": "bun run --watch example/index.ts",
+    "build": "bun build.ts",
+    "test": "bun test",
+    "release": "npm run build && npm run test && npm publish --access public"
+  },
+  "keywords": [
+    "elysia",
+    "bun",
+    "https",
+    "mkcert",
+    "local-development"
+  ],
+  "peerDependencies": {
+    "elysia": ">= 1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.1",
+    "bun-types": "^1.1.34",
+    "tsup": "^8.4.0",
+    "typescript": "^5.8.3"
+  }
+}
