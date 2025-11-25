@@ -1,5 +1,6 @@
 # mrtcmn/elysia-local-https
-
+[![npm version](https://badge.fury.io/js/elysia-local-https.svg)](https://badge.fury.io/js/elysia-local-https)
+n
 Auto-configure local HTTPS for Elysia/Bun apps using mkcert. The plugin handles creating and refreshing certificates locally so your `app.listen` call can stay minimal.
 
 ## Install mkcert once
@@ -17,7 +18,6 @@ import { localHttps } from 'elysia-local-https'
 
 const app = new Elysia().get('/', () => 'secure ✅')
 
-// Adds TLS options when local HTTPS is enabled
 app.listen(localHttps({ port: 3000 }))
 ```
 
@@ -34,7 +34,14 @@ When enabled the plugin will:
 - Refresh the cert when <14 days from expiry.
 - Log a concise hint with errors and the exact mkcert command if something fails.
 
+When you are running first time your app:
+
+- Script may prompt sudo password for mkdir -install command. 
+- If you are not allowed sudo access, you can call manualy. Don't forget to restart your app.
+
 ## Options
+
+`localHttps` method first argument is same as `listen()` command argument.
 
 ```ts
 localHttps(options, {
@@ -44,8 +51,6 @@ localHttps(options, {
   domains: ['localhost', '127.0.0.1', '::1']
 })
 ```
-
-You can also call `getLocalHttpsStatus` directly to inspect the resolved TLS status and print your own message.
 
 ## Example
 

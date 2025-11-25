@@ -2,7 +2,6 @@ import { spawnSync } from 'child_process'
 import { X509Certificate } from 'crypto'
 import { existsSync, mkdirSync, readFileSync } from 'fs'
 import path, { dirname } from 'path'
-import Bun from 'bun'
 
 type LocalHttpsEnv = {
 	ENABLE_LOCAL_HTTPS?: string
