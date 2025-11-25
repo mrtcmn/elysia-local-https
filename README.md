@@ -1,6 +1,7 @@
 # mrtcmn/elysia-local-https
 [![npm version](https://badge.fury.io/js/elysia-local-https.svg)](https://badge.fury.io/js/elysia-local-https)
-n
+
+
 Auto-configure local HTTPS for Elysia/Bun apps using mkcert. The plugin handles creating and refreshing certificates locally so your `app.listen` call can stay minimal.
 
 ## Install mkcert once
